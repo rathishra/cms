@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login - Clinic Management System</title>
+<link href="http://localhost:8081/assets/vendor/bootstrap.min.css" rel="stylesheet">
+<link href="http://localhost:8081/assets/vendor/fontawesome.min.css" rel="stylesheet">
+<link href="http://localhost:8081/assets/css/style.css" rel="stylesheet">
+</head>
+
+<body style="background:#fff;">
+
+<div class="login-wrapper">
+
+    <!-- Left - Branding -->
+    <div class="login-brand">
+        <div style="text-align:center;margin-bottom:24px;">
+            <i class="fa-solid fa-hospital" style="font-size:48px;opacity:0.9;"></i>
+        </div>
+        <h1>Clinic Management System</h1>
+        <p>Streamline your clinic operations with our comprehensive management platform.</p>
+
+        <div class="brand-features">
+            <div class="brand-feature">
+                <i class="fa-solid fa-check"></i>
+                Patient Records Management
+            </div>
+            <div class="brand-feature">
+                <i class="fa-solid fa-check"></i>
+                Appointment Scheduling
+            </div>
+            <div class="brand-feature">
+                <i class="fa-solid fa-check"></i>
+                Billing & Invoicing
+            </div>
+            <div class="brand-feature">
+                <i class="fa-solid fa-check"></i>
+                Reports & Analytics
+            </div>
+        </div>
+    </div>
+
+    <!-- Right - Login Form -->
+    <div class="login-form-wrapper">
+        <div class="login-form">
+
+            <div class="login-logo">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-hospital"></i>
+                </div>
+                <h2>CMS</h2>
+            </div>
+
+            <h3>Welcome back</h3>
+            <p class="login-subtitle">Enter your credentials to access your account</p>
+
+            
+            <form method="POST" action="http://localhost:8081/auth/authenticate.php">
+                <input type="hidden" name="csrf_token" value="3d2cbe0b8f6400e2e60f423c595bffe8e5ac6fabe7e381f7f05a908b29ffb67f">
+                <div class="mb-3">
+                    <label class="form-label">Username <span class="required">*</span></label>
+                    <div style="position:relative;">
+                        <i class="fa-regular fa-user" style="position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--slate-400);font-size:14px;"></i>
+                        <input type="text" name="username" class="form-control" placeholder="Enter your username"
+                            style="padding-left:40px;" required autofocus>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label">Password <span class="required">*</span></label>
+                    <div style="position:relative;">
+                        <i class="fa-solid fa-lock" style="position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--slate-400);font-size:14px;"></i>
+                        <input type="password" name="password" class="form-control" placeholder="Enter your password"
+                            style="padding-left:40px;" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-lg w-100" style="padding:12px;">
+                    Sign In <i class="fa-solid fa-arrow-right ms-1"></i>
+                </button>
+
+            </form>
+
+            <div style="text-align:center;margin-top:16px;">
+                <a href="http://localhost:8081/auth/forgot_password.php" style="color:var(--primary);font-size:13px;text-decoration:none;">
+                    Forgot your password?
+                </a>
+            </div>
+
+            <p style="text-align:center;margin-top:20px;font-size:12px;color:var(--slate-400);">
+                Clinic Management System &copy; 2026            </p>
+
+        </div>
+    </div>
+
+</div>
+
+<script src="http://localhost:8081/assets/vendor/bootstrap.bundle.min.js"></script>
+</body>
+</html>

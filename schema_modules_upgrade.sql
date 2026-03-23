@@ -1,0 +1,165 @@
+-- =====================================================
+-- Module Enterprise Upgrade Migration
+-- Staff, Medicines, Prescriptions, Lab Tests, Settings
+-- All ALTER statements are idempotent
+-- =====================================================
+
+-- ── Staff Table Enhancements ─────────────────────────
+SET @t = 'staff'; SET @db = DATABASE();
+
+SET @c = 'department_id';
+SET @s = IF((SELECT COUNT(*) FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA=@db AND TABLE_NAME=@t AND COLUMN_NAME=@c)=0,
+    'ALTER TABLE staff ADD COLUMN department_id INT NULL', 'SELECT 1');
+PREPARE st FROM @s; EXECUTE st; DEALLOCATE PREPARE st;
+
+SET @c = 'dob';
+SET @s = IF((SELECT COUNT(*) FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA=@db AND TABLE_NAME=@t AND COLUMN_NAME=@c)=0,
+    'ALTER TABLE staff ADD COLUMN dob DATE NULL', 'SELECT 1');
+PREPARE st FROM @s; EXECUTE st; DEALLOCATE PREPARE st;
+
+SET @c = 'employee_id';
+SET @s = IF((SELECT COUNT(*) FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA=@db AND TABLE_NAME=@t AND COLUMN_NAME=@c)=0,
+    'ALTER TABLE staff ADD COLUMN employee_id VARCHAR(20) NULL', 'SELECT 1');
+PREPARE st FROM @s; EXECUTE st; DEALLOCATE PREPARE st;
+
+SET @c = 'emergency_contact_name';
+SET @s = IF((SELECT COUNT(*) FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA=@db AND TABLE_NAME=@t AND COLUMN_NAME=@c)=0,
+    'ALTER TABLE staff ADD COLUMN emergency_contact_name VARCHAR(100) NULL', 'SELECT 1');
+PREPARE st FROM @s; EXECUTE st; DEALLOCATE PREPARE st;
+
+SET @c = 'emergency_contact_phone';
+SET @s = IF((SELECT COUNT(*) FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA=@db AND TABLE_NAME=@t AND COLUMN_NAME=@c)=0,
+    'ALTER TABLE staff ADD COLUMN emergency_contact_phone VARCHAR(20) NULL', 'SELECT 1');
+PREPARE st FROM @s; EXECUTE st; DEALLOCATE PREPARE st;
+
+SET @c = 'emergency_contact_relation';
+SET @s = IF((SELECT COUNT(*) FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA=@db AND TABLE_NAME=@t AND COLUMN_NAME=@c)=0,
+    'ALTER TABLE staff ADD COLUMN emergency_contact_relation VARCHAR(50) NULL', 'SELECT 1');
+PREPARE st FROM @s; EXECUTE st; DEALLOCATE PREPARE st;
+
+SET @c = 'qualification';
+SET @s = IF((SELECT COUNT(*) FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA=@db AND TABLE_NAME=@t AND COLUMN_NAME=@c)=0,
+    'ALTER TABLE staff ADD COLUMN qualification VARCHAR(100) NULL', 'SELECT 1');
+PREPARE st FROM @s; EXECUTE st; DEALLOCATE PREPARE st;
+
+SET @c = 'id_proof_number';
+SET @s = IF((SELECT COUNT(*) FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA=@db AND TABLE_NAME=@t AND COLUMN_NAME=@c)=0,
+    'ALTER TABLE staff ADD COLUMN id_proof_number VARCHAR(50) NULL', 'SELECT 1');
+PREPARE st FROM @s; EXECUTE st; DEALLOCATE PREPARE st;
+
+SET @c = 'notes';
+SET @s = IF((SELECT COUNT(*) FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA=@db AND TABLE_NAME=@t AND COLUMN_NAME=@c)=0,
+    'ALTER TABLE staff ADD COLUMN notes TEXT NULL', 'SELECT 1');
+PREPARE st FROM @s; EXECUTE st; DEALLOCATE PREPARE st;
+
+-- ── Prescription Medicines Enhancements ──────────────
+SET @t = 'prescription_medicines';
+
+SET @c = 'frequency';
+SET @s = IF((SELECT COUNT(*) FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA=@db AND TABLE_NAME=@t AND COLUMN_NAME=@c)=0,
+    'ALTER TABLE prescription_medicines ADD COLUMN frequency VARCHAR(50) NULL', 'SELECT 1');
+PREPARE st FROM @s; EXECUTE st; DEALLOCATE PREPARE st;
+
+SET @c = 'quantity';
+SET @s = IF((SELECT COUNT(*) FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA=@db AND TABLE_NAME=@t AND COLUMN_NAME=@c)=0,
+    'ALTER TABLE prescription_medicines ADD COLUMN quantity INT NULL DEFAULT 0', 'SELECT 1');
+PREPARE st FROM @s; EXECUTE st; DEALLOCATE PREPARE st;
+
+-- ── Medicines Table Enhancements ─────────────────────
+SET @t = 'medicines';
+
+SET @c = 'generic_name';
+SET @s = IF((SELECT COUNT(*) FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA=@db AND TABLE_NAME=@t AND COLUMN_NAME=@c)=0,
+    'ALTER TABLE medicines ADD COLUMN generic_name VARCHAR(100) NULL', 'SELECT 1');
+PREPARE st FROM @s; EXECUTE st; DEALLOCATE PREPARE st;
+
+SET @c = 'unit';
+SET @s = IF((SELECT COUNT(*) FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA=@db AND TABLE_NAME=@t AND COLUMN_NAME=@c)=0,
+    'ALTER TABLE medicines ADD COLUMN unit VARCHAR(30) NULL DEFAULT \'Tablet\'', 'SELECT 1');
+PREPARE st FROM @s; EXECUTE st; DEALLOCATE PREPARE st;
+
+SET @c = 'reorder_level';
+SET @s = IF((SELECT COUNT(*) FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA=@db AND TABLE_NAME=@t AND COLUMN_NAME=@c)=0,
+    'ALTER TABLE medicines ADD COLUMN reorder_level INT NULL DEFAULT 10', 'SELECT 1');
+PREPARE st FROM @s; EXECUTE st; DEALLOCATE PREPARE st;
+
+SET @c = 'batch_number';
+SET @s = IF((SELECT COUNT(*) FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA=@db AND TABLE_NAME=@t AND COLUMN_NAME=@c)=0,
+    'ALTER TABLE medicines ADD COLUMN batch_number VARCHAR(50) NULL', 'SELECT 1');
+PREPARE st FROM @s; EXECUTE st; DEALLOCATE PREPARE st;
+
+SET @c = 'purchase_price';
+SET @s = IF((SELECT COUNT(*) FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA=@db AND TABLE_NAME=@t AND COLUMN_NAME=@c)=0,
+    'ALTER TABLE medicines ADD COLUMN purchase_price DECIMAL(10,2) NULL DEFAULT 0', 'SELECT 1');
+PREPARE st FROM @s; EXECUTE st; DEALLOCATE PREPARE st;
+
+SET @c = 'hsn_code';
+SET @s = IF((SELECT COUNT(*) FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA=@db AND TABLE_NAME=@t AND COLUMN_NAME=@c)=0,
+    'ALTER TABLE medicines ADD COLUMN hsn_code VARCHAR(20) NULL', 'SELECT 1');
+PREPARE st FROM @s; EXECUTE st; DEALLOCATE PREPARE st;
+
+-- ── Lab Tests Enhancements ───────────────────────────
+SET @t = 'lab_tests';
+
+SET @c = 'category';
+SET @s = IF((SELECT COUNT(*) FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA=@db AND TABLE_NAME=@t AND COLUMN_NAME=@c)=0,
+    'ALTER TABLE lab_tests ADD COLUMN category VARCHAR(50) NULL', 'SELECT 1');
+PREPARE st FROM @s; EXECUTE st; DEALLOCATE PREPARE st;
+
+SET @c = 'sample_type';
+SET @s = IF((SELECT COUNT(*) FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA=@db AND TABLE_NAME=@t AND COLUMN_NAME=@c)=0,
+    'ALTER TABLE lab_tests ADD COLUMN sample_type VARCHAR(50) NULL', 'SELECT 1');
+PREPARE st FROM @s; EXECUTE st; DEALLOCATE PREPARE st;
+
+SET @c = 'normal_range';
+SET @s = IF((SELECT COUNT(*) FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA=@db AND TABLE_NAME=@t AND COLUMN_NAME=@c)=0,
+    'ALTER TABLE lab_tests ADD COLUMN normal_range VARCHAR(100) NULL', 'SELECT 1');
+PREPARE st FROM @s; EXECUTE st; DEALLOCATE PREPARE st;
+
+SET @c = 'unit';
+SET @s = IF((SELECT COUNT(*) FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA=@db AND TABLE_NAME=@t AND COLUMN_NAME=@c)=0,
+    'ALTER TABLE lab_tests ADD COLUMN unit VARCHAR(30) NULL', 'SELECT 1');
+PREPARE st FROM @s; EXECUTE st; DEALLOCATE PREPARE st;
+
+SET @c = 'tat_hours';
+SET @s = IF((SELECT COUNT(*) FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA=@db AND TABLE_NAME=@t AND COLUMN_NAME=@c)=0,
+    'ALTER TABLE lab_tests ADD COLUMN tat_hours INT NULL', 'SELECT 1');
+PREPARE st FROM @s; EXECUTE st; DEALLOCATE PREPARE st;
+
+-- ── Settings Table ───────────────────────────────────
+CREATE TABLE IF NOT EXISTS settings (
+    setting_key VARCHAR(50) PRIMARY KEY,
+    setting_value TEXT NULL
+);
+
+INSERT IGNORE INTO settings (setting_key, setting_value) VALUES
+('clinic_name', 'Clinic Management System'),
+('clinic_phone', ''),
+('clinic_email', ''),
+('clinic_address', '');
+
+-- ── Add description/status to departments if missing ─
+SET @t = 'departments';
+
+SET @c = 'description';
+SET @s = IF((SELECT COUNT(*) FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA=@db AND TABLE_NAME=@t AND COLUMN_NAME=@c)=0,
+    'ALTER TABLE departments ADD COLUMN description TEXT NULL', 'SELECT 1');
+PREPARE st FROM @s; EXECUTE st; DEALLOCATE PREPARE st;
+
+SET @c = 'status';
+SET @s = IF((SELECT COUNT(*) FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA=@db AND TABLE_NAME=@t AND COLUMN_NAME=@c)=0,
+    'ALTER TABLE departments ADD COLUMN status VARCHAR(20) NULL DEFAULT \'Active\'', 'SELECT 1');
+PREPARE st FROM @s; EXECUTE st; DEALLOCATE PREPARE st;
+
+-- ── Add fields to services if missing ────────────────
+SET @t = 'services';
+
+SET @c = 'category';
+SET @s = IF((SELECT COUNT(*) FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA=@db AND TABLE_NAME=@t AND COLUMN_NAME=@c)=0,
+    'ALTER TABLE services ADD COLUMN category VARCHAR(50) NULL DEFAULT \'Consultation\'', 'SELECT 1');
+PREPARE st FROM @s; EXECUTE st; DEALLOCATE PREPARE st;
+
+SET @c = 'status';
+SET @s = IF((SELECT COUNT(*) FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA=@db AND TABLE_NAME=@t AND COLUMN_NAME=@c)=0,
+    'ALTER TABLE services ADD COLUMN status VARCHAR(20) NULL DEFAULT \'Active\'', 'SELECT 1');
+PREPARE st FROM @s; EXECUTE st; DEALLOCATE PREPARE st;
